@@ -17,8 +17,11 @@ import {
 
 const app = express();
 
-const whitelist: string[] = process.env.WHITELIST?.split(",") || [];
-
+const whitelist: string[] = [
+  "https://rev-admin.onrender.com",
+  "https://rev-tszd.onrender.com",
+  
+];
 
 const corsOptions = (
   req: Request,
@@ -32,6 +35,7 @@ const corsOptions = (
   }
 };
 
+app.use(cors(corsOptions as CorsOptionsDelegate));
 app.use(cors(corsOptions as CorsOptionsDelegate));
 
 app.use(express.json());
