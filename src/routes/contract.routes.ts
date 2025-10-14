@@ -32,8 +32,6 @@ router.post(
 // @ts-ignore
 router.get(
   "/",
-  authenticateToken,
-  authorizeRoles(["ADMIN"]),
   getContractsHandler,
 );
 // @ts-ignore
